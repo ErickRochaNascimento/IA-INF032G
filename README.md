@@ -1,112 +1,119 @@
-# 🎓 Inteligência Artificial no Contexto Educacional  
-## Predição de Evasão Acadêmica
+# Inteligência Artificial no Contexto Educacional — Predição de Evasão Acadêmica
 
-Este repositório apresenta um projeto de análise e implementação de modelos de **Machine Learning** voltados para a predição de evasão acadêmica, utilizando o dataset **OULAD (Open University Learning Analytics Dataset)**.
+Projeto de análise e implementação de modelos de Machine Learning voltados para a predição de evasão acadêmica, utilizando o dataset OULAD (Open University Learning Analytics Dataset).
 
-O trabalho foi desenvolvido como requisito da disciplina de **Inteligência Artificial (INF032G)** no curso de Tecnologia em Análise e Desenvolvimento de Sistemas do :contentReference[oaicite:0]{index=0} – Campus Salvador.
+> **Contexto:** IFBA — disciplina de Inteligência Artificial (INF032G), curso de Tecnologia em Análise e Desenvolvimento de Sistemas, Campus Salvador
 
----
+## Sobre
 
-## 📌 Contextualização Teórica
+Este repositório apresenta um projeto de análise e implementação de modelos de Machine Learning voltados para a predição de evasão acadêmica, utilizando o dataset OULAD (Open University Learning Analytics Dataset).
+
+O trabalho foi desenvolvido como requisito da disciplina de Inteligência Artificial (INF032G) no curso de Tecnologia em Análise e Desenvolvimento de Sistemas do IFBA – Campus Salvador.
+
+## Contextualização Teórica
 
 A implementação foi fundamentada na análise comparativa dos seguintes estudos:
 
-- **Evasão Universitária**  
-  Identificação de padrões de desistência por meio de dados socioeconômicos e desempenho inicial  
-  *(Souza et al., 2022)*
+- **Evasão Universitária** — Identificação de padrões de desistência por meio de dados socioeconômicos e desempenho inicial *(Souza et al., 2022)*
+- **Desempenho Acadêmico** — Aplicação de arquiteturas Transformers para previsão de rendimento escolar *(Rodrigues et al., 2024)*
+- **Absenteísmo Docente** — Uso de Machine Learning para gestão de faltas na rede pública *(Fernandes & Chiavegatto Filho, 2021)*
 
-- **Desempenho Acadêmico**  
-  Aplicação de arquiteturas Transformers para previsão de rendimento escolar  
-  *(Rodrigues et al., 2024)*
+## Funcionalidades
 
-- **Absenteísmo Docente**  
-  Uso de Machine Learning para gestão de faltas na rede pública  
-  *(Fernandes & Chiavegatto Filho, 2021)*
+- Predição de evasão acadêmica com classificação binária (evasão / não evasão) a partir da variável `final_result`
+- Pré-processamento com normalização (`StandardScaler`, para KNN e SVM) e codificação de variáveis categóricas (One-Hot Encoding)
+- Comparação de modelos de Machine Learning: KNN, Random Forest, SVM e Voting Classifier (ensemble por votação majoritária — hard voting)
 
----
+## Tecnologias
 
-## 🛠️ Tecnologias e Modelos
+- Python 3.x
+- pandas
+- scikit-learn
 
-O projeto foi desenvolvido em **Python 3.x**, utilizando bibliotecas amplamente adotadas na área de Ciência de Dados:
+### Modelos implementados
 
-### 📚 Bibliotecas
-- `pandas`
-- `scikit-learn`
+- **K-Nearest Neighbors (KNN)** — classificação baseada na proximidade entre instâncias
+- **Random Forest (RF)** — modelo de ensemble com alta robustez e redução de overfitting
+- **Support Vector Machine (SVM)** — busca do hiperplano ótimo para separação das classes
+- **Voting Classifier (Ensemble)** — combinação de modelos por votação majoritária (hard voting)
 
-### 🤖 Modelos Implementados
-- **K-Nearest Neighbors (KNN)**  
-  Classificação baseada na proximidade entre instâncias
+## Metodologia e Dataset
 
-- **Random Forest (RF)**  
-  Modelo de ensemble com alta robustez e redução de overfitting
+### Base de dados
 
-- **Support Vector Machine (SVM)**  
-  Busca do hiperplano ótimo para separação das classes
-
-- **Voting Classifier (Ensemble)**  
-  Combinação de modelos por votação majoritária (*hard voting*)
-
----
-
-## 📊 Metodologia e Dataset
-
-### 🗂️ Base de Dados
 - **OULAD (Open University Learning Analytics Dataset)**
 - Contém dados:
   - Demográficos
   - Socioeconômicos
   - Interações em ambientes virtuais de aprendizagem (VLE)
 
-### 🎯 Variável Alvo
-- `final_result`  
+### Variável alvo
+
+- `final_result`
 - Convertida para classificação binária:
-  - **Evasão**
-  - **Não evasão**
+  - Evasão
+  - Não evasão
 
-### ⚙️ Pré-processamento
+### Pré-processamento
+
 - Normalização com `StandardScaler` (KNN e SVM)
-- Codificação de variáveis categóricas com **One-Hot Encoding**
+- Codificação de variáveis categóricas com One-Hot Encoding
 
----
+## Resultados Obtidos
 
-## 📈 Resultados Obtidos
+- **Acurácia geral:** entre 66% e 70%
 
-- **Acurácia Geral:** entre **66% e 70%**
+### Análise por modelo
 
-### 📌 Análise por Modelo
-- **KNN:** melhor *recall* para a classe de evasão  
-- **Random Forest:** desempenho mais equilibrado  
-- **Ensemble:** maior estabilidade nas predições  
+- **KNN:** melhor recall para a classe de evasão
+- **Random Forest:** desempenho mais equilibrado
+- **Ensemble:** maior estabilidade nas predições
 
-⚠️ **Desafio identificado:**  
-O desbalanceamento da base impacta diretamente a capacidade de identificar alunos em risco.
+**Desafio identificado:** o desbalanceamento da base impacta diretamente a capacidade de identificar alunos em risco.
 
----
+## Pré-requisitos
 
-## 🚀 Como Executar o Projeto
+- Python 3.x
+- Arquivo `data.csv` no diretório `dataset_files/`
+
+## Como rodar / visualizar
 
 ### 1. Preparar o dataset
-Certifique-se de que o arquivo `data.csv` esteja no diretório:
 
-
-dataset_files/
-
+Certifique-se de que o arquivo `data.csv` esteja no diretório `dataset_files/`.
 
 ### 2. Instalar dependências
+
 ```bash
 pip install pandas scikit-learn
 ```
 
 ### 3. Executar o script
-```
+
+```bash
 python evasao.py
 ```
 
+## Estrutura
 
-👨‍💻 Autor e Créditos
+```
+IA-INF032G
+├── evasao.py            # Script principal de treinamento e avaliação dos modelos
+└── dataset_files/
+    └── data.csv         # Dataset OULAD (a ser disponibilizado localmente)
+```
 
-Estudante: Erick Rocha Nascimento
+## Aprendizados / Contexto acadêmico
 
-Docente: Marcelo Vera Cruz Diniz
+- Aplicação de modelos de Machine Learning (KNN, Random Forest, SVM e ensemble) a um problema real de evasão acadêmica.
+- Pré-processamento de dados: normalização e codificação de variáveis categóricas.
+- Avaliação comparativa de modelos e análise dos impactos do desbalanceamento da base.
 
-Instituição: Instituto Federal de Educação, Ciência e Tecnologia da Bahia
+## Autor
+
+**Erick Rocha Luciano Nascimento** — Análise e Desenvolvimento de Sistemas (IFBA)
+- GitHub: https://github.com/ErickRochaNascimento
+- LinkedIn: https://www.linkedin.com/in/erickrochanascimento
+
+**Docente:** Marcelo Vera Cruz Diniz
+**Instituição:** Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA)
